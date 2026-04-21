@@ -13,18 +13,24 @@ async function calculateFuel() {
         vehicle_type: document.getElementById("vehicleType").value
     };
 
-    const response = await fetch(API_URL, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload)
-    });
+    try {
+        const response = await fetch(API_URL, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload)
+        });
 
-    const data = await response.json();
-    console.log(data);
+        const data = await response.json();
 
-    document.getElementById("result").innerHTML = `
-        <h3>Results</h3>
-        <p><strong>Fuel Needed:</strong> ${data.fuel_needed_litres} L</p>
-        <p><strong>Total Cost:</strong> $${data.fuel_cost}</p>
-    `;
+        document.getElementById("result").innerHTML = `
+            <h3>Results</h3>
+            <p><strong>Fuel Needed:</strong> ${data.fuel_needed_litres} L</p>
+            <p><strong>Total Cost:</strong> $${data.fuel_cost}</p>
+        `;
+    } catch (error) {
+        document.getElementById("result").innerHTML = `
+            <p style="color:red;">Error contacting backend.</p>
+        `;
+        console.error(error);
+    }
 }
