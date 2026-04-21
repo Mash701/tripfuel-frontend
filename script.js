@@ -4,8 +4,8 @@ async function calculateFuel() {
     const payload = {
         distance_km: parseFloat(document.getElementById("distance").value),
         fuel_efficiency_km_per_litre: parseFloat(document.getElementById("efficiency").value),
-        fuel_price_per_litre: parseFloat(document.getElementById("price").value),
-        ac_on: document.getElementById("ac").checked,
+        fuel_price_per_litre: parseFloat(document.getElementById("fuelPrice").value),
+        ac_on: document.getElementById("acOn").value === "true",
         passenger_weight_kg: parseFloat(document.getElementById("passengerWeight").value),
         luggage_weight_kg: parseFloat(document.getElementById("luggageWeight").value),
         city_ratio: parseFloat(document.getElementById("cityRatio").value),
@@ -21,4 +21,10 @@ async function calculateFuel() {
 
     const data = await response.json();
     console.log(data);
+
+    document.getElementById("result").innerHTML = `
+        <h3>Results</h3>
+        <p><strong>Fuel Needed:</strong> ${data.fuel_needed_litres} L</p>
+        <p><strong>Total Cost:</strong> $${data.fuel_cost}</p>
+    `;
 }
