@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trip Fuel Calculator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+        <h1>Trip Fuel Calculator</h1>
+
+        <div class="card">
+            <label>Distance (km)</label>
+            <input type="number" id="distance" placeholder="e.g. 120">
+
+            <label>Fuel Price (per litre)</label>
+            <input type="number" id="fuelPrice" placeholder="e.g. 2.10">
+
+            <label>Fuel Efficiency (km/litre)</label>
+            <input type="number" id="efficiency" placeholder="Leave empty if using vehicle type">
+
+            <label>Vehicle Type</label>
+            <select id="vehicleType">
+                <option value="">None</option>
+                <option value="sedan">Sedan</option>
+                <option value="suv">SUV</option>
+                <option value="truck">Truck</option>
+                <option value="hybrid">Hybrid</option>
+                <option value="motorcycle">Motorcycle</option>
+            </select>
+
+            <label>AC On?</label>
+            <select id="acOn">
+                <option value="false">No</option>
+                <option value="true">Yes</option>
+            </select>
+
+            <label>Passenger Weight (kg)</label>
+            <input type="number" id="passengerWeight" placeholder="e.g. 80">
+
+            <label>Luggage Weight (kg)</label>
+            <input type="number" id="luggageWeight" placeholder="e.g. 20">
+
+            <label>City Driving Ratio (0 to 1)</label>
+            <input type="number" id="cityRatio" step="0.1" placeholder="e.g. 0.6">
+
+            <label>Idle Time (minutes)</label>
+            <input type="number" id="idleMinutes" placeholder="e.g. 5">
+
+            <button onclick="calculateFuel()">Calculate</button>
+        </div>
+
+        <div id="result" class="result"></div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
